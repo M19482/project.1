@@ -1,0 +1,276 @@
+/*
+ * ملف التنسيق المحدث
+ * يتضمن تحسينات على إمكانية الوصول، تنظيم الكود، والأداء.
+ */
+
+/* --------------------------------------------------------------------- */
+/* متغيرات التصميم الأساسية */
+/* --------------------------------------------------------------------- */
+:root {
+    /* الألوان الأساسية */
+    --color-primary: #0066cc;
+    --color-secondary: #ff9900;
+    --color-dark: #1a3a5f;
+    --color-light: #f8f9fa;
+    --color-surface: #ffffff;
+    --color-text: #333333;
+    --color-text-light: #6c757d;
+    --color-primary3: #005bb5;
+    --color-shadow: 0 4px 30px rgba(0, 0, 0, 0.08);
+
+    /* الطباعة */
+    --font-family-primary: 'Cairo', sans-serif;
+    --font-size-base: 16px;
+    --font-weight-normal: 400;
+    --font-weight-bold: 700;
+
+    /* الظلال والحدود */
+    --shadow-main: 0 10px 25px rgba(0, 0, 0, 0.1);
+    --shadow-hover: 0 15px 30px rgba(0, 0, 0, 0.15); /* ظل جديد للتحسين */
+    --border-radius-main: 8px;
+
+    /* أحجام المسافات */
+    --space-xs: 0.5rem;
+    --space-sm: 1rem;
+    --space-md: 2rem;
+    --space-lg: 3rem;
+    --space-xl: 4rem;
+}
+
+/* --------------------------------------------------------------------- */
+/* إعدادات أساسية للصفحة */
+/* --------------------------------------------------------------------- */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: var(--font-family-primary);
+    background-color: var(--color-light);
+    color: var(--color-text);
+    font-size: var(--font-size-base);
+    line-height: 1.7;
+    direction: rtl;
+    scroll-behavior: smooth;
+}
+
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: var(--space-md) 0;
+}
+
+/* --------------------------------------------------------------------- */
+/* تصميم رأس الصفحة */
+/* --------------------------------------------------------------------- */
+.section-header {
+    text-align: center;
+    margin-bottom: var(--space-xl);
+    padding: var(--space-lg) 0;
+    background: linear-gradient(135deg, var(--color-primary3) 0%, var(--color-dark3) 100%);
+    color: var(--color-dark);
+    border-radius: 0 0 var(--border-radius-main) var(--border-radius-main);
+    box-shadow: var(--shadow-main);
+}
+
+.section-header h1 {
+    color: var(--footer-color-text);
+    font-size: 2.8rem;
+    margin-bottom: var(--space-sm);
+    font-weight: var(--font-weight-bold);
+}
+
+.section-header p {
+    font-size: 1.2rem;
+    max-width: 700px;
+    margin: 0 auto;
+    opacity: 0.9;
+}
+
+/* --------------------------------------------------------------------- */
+/* المحتوى الرئيسي: قسم الخدمات */
+/* --------------------------------------------------------------------- */
+
+/* تصميم قائمة الخدمات */
+.services-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-lg);
+    margin-bottom: var(--space-xl);
+}
+
+/* تصميم صف الخدمة */
+.service-row {
+    display: flex;
+    align-items: center;
+    gap: var(--space-lg);
+    background-color: var(--color-surface);
+    border-radius: var(--border-radius-main);
+    overflow: hidden;
+    box-shadow: var(--shadow-main);
+
+    /* تحسين الأداء: إخبار المتصفح بالتغيير القادم */
+    will-change: transform, box-shadow;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.service-row:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-hover);
+}
+
+.service-row.reversed {
+    flex-direction: row-reverse;
+}
+
+/* تصميم صورة الخدمة */
+.service-image {
+    flex: 1;
+    min-height: 300px;
+    overflow: hidden;
+    position: relative;
+}
+
+/* تحسين إمكانية الوصول: أضف خصائص ARIA للروابط */
+.service-image a {
+    display: block;
+    height: 100%;
+    width: 100%;
+    /* تم إضافة aria-label إلى HTML مباشرة لتحسين إمكانية الوصول */
+}
+
+.service-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: all 0.5s ease;
+}
+
+.service-image:hover img {
+    transform: scale(1.05);
+}
+
+/* تأثير الشريط الأزرق على الصورة */
+.service-image::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 5px;
+    height: 100%;
+    background: var(--color-primary);
+    z-index: 2;
+    transition: all 0.4s ease;
+}
+
+.service-image:hover::before {
+    width: 8px;
+    background: var(--color-secondary);
+}
+
+/* محتوى الخدمة */
+.service-content {
+    flex: 1;
+    padding: var(--space-lg);
+}
+
+.service-content h2 {
+    color: var(--color-dark);
+    font-size: 1.8rem;
+    margin-bottom: var(--space-sm);
+    position: relative;
+    padding-bottom: var(--space-xs);
+
+    /* تحسينات بصرية: خط أسفل العنوان */
+    border-bottom: 3px solid transparent;
+    transition: border-color 0.3s ease;
+}
+
+.service-row:hover .service-content h2 {
+    border-bottom-color: var(--color-secondary);
+}
+
+.service-content p {
+    color: var(--color-text-light);
+    margin-bottom: var(--space-md);
+    line-height: 1.8;
+}
+
+/* تصميم زر التفاصيل */
+.btn-details {
+    display: inline-flex;
+    align-items: center;
+    background-color: var(--color-primary);
+    color: white;
+    padding: 12px 25px;
+    border-radius: var(--border-radius-main);
+    text-decoration: none;
+    font-weight: var(--font-weight-bold);
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 6px rgba(0, 102, 204, 0.2);
+}
+
+.btn-details:hover {
+    background-color: var(--color-dark);
+    transform: translateX(-5px);
+}
+
+.btn-details i {
+    margin-right: 8px;
+    transition: transform 0.3s ease;
+}
+
+.btn-details:hover i {
+    transform: translateX(-5px);
+}
+
+/* --------------------------------------------------------------------- */
+/* التصميم المتجاوب */
+/* --------------------------------------------------------------------- */
+@media (max-width: 992px) {
+    .service-row,
+    .service-row.reversed {
+        flex-direction: column;
+    }
+
+    .service-image {
+        min-height: 250px;
+        width: 100%;
+    }
+}
+
+@media (max-width: 768px) {
+    .section-header h1 {
+        font-size: 2.2rem;
+    }
+
+    .section-header p {
+        font-size: 1rem;
+    }
+
+    .service-content h2 {
+        font-size: 1.5rem;
+    }
+
+    .service-content {
+        padding: var(--space-md);
+    }
+}
+
+@media (max-width: 480px) {
+    .section-header {
+        padding: var(--space-md) 0;
+    }
+
+    .section-header h1 {
+        font-size: 1.8rem;
+    }
+
+    .btn-details {
+        width: 100%;
+        justify-content: center;
+    }
+}

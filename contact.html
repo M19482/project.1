@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>حلول عزل متكاملة - خدمات العزل المائي والحراري</title>
+    <meta name="description" content="شركة متخصصة في حلول العزل المائي والحراري وإصلاح الخرسانة بأحدث التقنيات">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="assets/images/6.png">
+    <link rel="icon" href="favicon.ico" type="image/x-icon">
+    
+    <!-- تحسين سرعة تحميل الخطوط -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- أيقونات Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- ملفات التنسيق -->
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/contact.css">
+</head>
+
+<body>
+
+    <!-- استدعاء ملف التنسيق الخاص بصفحة-->
+    <header id="navbar-container"></header>
+
+    <main class="contact-page">
+        <div class="contact-container">
+            <header class="contact-header">
+                <h1 class="contact-title">تواصل معنا</h1>
+                <p class="contact-subtitle">نسعد بتواصلكم معنا في أي وقت</p>
+            </header>
+            <div class="contact-grid">
+                <!-- بطاقة البريد الإلكتروني -->
+                <div class="contact-card" tabindex="0">
+                    <div class="contact-icon" aria-hidden="true">
+                        <i class="fas fa-envelope"></i>
+                    </div>
+                    <h2 class="contact-method">البريد الإلكتروني</h2>
+                    <a href="mailto:info@example.com" class="contact-info">info@example.com</a>
+                </div>
+                
+                <!-- بطاقة الهاتف (الرابط يفتح تطبيق الاتصال مباشرة) -->
+                <div class="contact-card" tabindex="0">
+                    <div class="contact-icon" aria-hidden="true">
+                        <i class="fas fa-phone-alt"></i>
+                    </div>
+                    <h2 class="contact-method">الهاتف</h2>
+                    <a href="tel:+201234567890" class="contact-info">+201234567890</a>
+                </div>
+
+                <!-- بطاقة العنوان (تم تحويلها إلى رابط لصفحة الخريطة) -->
+                <div class="contact-card" tabindex="0">
+                    <div class="contact-icon" aria-hidden="true">
+                        <i class="fas fa-map-marker-alt"></i>
+                    </div>
+                    <h2 class="contact-method">العنوان</h2>
+                    <!-- عند الضغط عليه، سينتقل المستخدم إلى صفحة map.html -->
+                    <a href="map.html" class="contact-info" title="عرض الموقع على الخريطة">
+                        <address>شارع المدينة المنورة، الرياض</address>
+                    </a>
+                </div>
+            </div>
+            <section class="social-section" aria-labelledby="social-heading">
+                <h2 id="social-heading">تابعنا على</h2>
+                <div class="social-icons">
+                    <a href="https://facebook.com/" class="social-icon facebook" target="_blank" rel="noopener noreferrer" aria-label="فيسبوك"><i class="fab fa-facebook-f"></i></a>
+                    <a href="https://twitter.com/" class="social-icon twitter" target="_blank" rel="noopener noreferrer" aria-label="تويتر"><i class="fab fa-twitter"></i></a>
+                    <a href="https://instagram.com/" class="social-icon instagram" target="_blank" rel="noopener noreferrer" aria-label="إنستقرام"><i class="fab fa-instagram"></i></a>
+                    <a href="https://linkedin.com/" class="social-icon linkedin" target="_blank" rel="noopener noreferrer" aria-label="لينكدإن"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="https://wa.me/201234567890" class="social-icon whatsapp" target="_blank" rel="noopener noreferrer" aria-label="واتساب"><i class="fab fa-whatsapp"></i></a>
+                </div>
+            </section>
+            <div class="cta-buttons">
+                <a href="tel:+201234567890" class="call-button" aria-label="اتصل بنا الآن">
+                    <i class="fas fa-phone"></i> اتصل بنا الآن
+                </a>
+                <a href="mailto:info@example.com" class="email-button" aria-label="إرسال بريد إلكتروني">
+                    <i class="fas fa-envelope"></i> راسلنا عبر البريد
+                </a>
+            </div>
+        </div>
+    </main>
+    <!-- يتم تحميل التذييل هنا -->
+    <footer id="footer-container"></footer>
+    
+    <div id="floating-icons-container"></div>
+    
+    <script type="module" src="js/app.js"></script>
+
+</body>
+</html>

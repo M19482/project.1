@@ -1,0 +1,77 @@
+/* =============================================
+    تنسيقات الأيقونات العائمة (Floating Icons)
+    النسخة النهائية والمحسّنة
+   ============================================= */
+
+/* ------------------
+    المتغيرات الأساسية
+   ------------------ */
+:root {
+    --whatsapp-color: #25D366;
+    --phone-color: #2563eb;
+    
+    /* حجم أيقونة سلس ومتجاوب */
+    --icon-size: clamp(45px, 4vw + 1rem, 55px);
+}
+
+/* ------------------
+    حاوية الأيقونات
+   ------------------ */
+.floating-contact-icons {
+    position: fixed;
+    bottom: 30px;
+    /* ✅ الوضع الافتراضي على اليمين (سيُطبق دائمًا) */
+    right: 20px; 
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    z-index: 999;
+}
+
+/* ------------------
+    الأيقونة نفسها
+   ------------------ */
+.floating-icon {
+    width: var(--icon-size);
+    height: var(--icon-size);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: calc(var(--icon-size) * 0.5); 
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+/* ------------------
+    التأثيرات البصرية
+   ------------------ */
+.floating-icon:hover {
+    transform: scale(1.1) translateY(-5px);
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.3);
+}
+
+.floating-icon:focus-visible {
+    outline: 3px solid var(--phone-color);
+    outline-offset: 3px;
+}
+
+/* ------------------
+    ألوان الأيقونات
+   ------------------ */
+.whatsapp-icon {
+    background-color: var(--whatsapp-color);
+}
+
+.phone-icon {
+    background-color: var(--phone-color);
+}
+
+/* ❌ تم حذف هذا الجزء لتبقى الأيقونات على اليمين دائمًا
+    html[dir="rtl"] .floating-contact-icons {
+    right: auto;
+    left: 20px;
+    } 
+*/

@@ -1,0 +1,223 @@
+/* =========================================
+    ملف تنسيق التذييل (Footer) - نسخة محسّنة
+   ========================================= */
+
+:root {
+    --footer-color-secondary9: #00f76f;
+    --footer-color-primary8: #0d6efd;
+    --footer-color-text-light17: #000000;
+    --footer-color-primary: #0d6efd;
+    --footer-color-secondary: #00BFA6;
+    --footer-color-dark: #ffffff;
+    --footer-color-surface: #000000;
+    --footer-color-text-light1: #ffffff;
+    --footer-color-text: #c3ba11c8;
+    --footer-color-text-light2:#0000009d;
+    --footer-color-text-light: #000000;
+    --footer-font-family: 'Poppins', sans-serif;
+    --footer-font-size-base: 16px;
+    --footer-font-weight-normal: 400;
+    --footer-font-weight-bold: 700;
+    --footer-border-radius: 8px;
+    --footer-spacing: 20px;
+}
+
+.site-footer {
+    background-color: var(--footer-color-dark);
+    color: var(--footer-color-text);
+    font-family: var(--footer-font-family);
+    padding: calc(var(--footer-spacing) * 3) var(--footer-spacing);
+    position: relative; /* ضروري لتحديد موضع الشريط العلوي */
+    overflow: hidden; /* لإخفاء أي تجاوز للحدود */
+}
+
+/* ✅ تزيين الزاوية العلوية للتذييل بشريط لوني متغير */
+.site-footer::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 4px; /* سُمك الشريط */
+    background: linear-gradient(to right, var(--footer-color-primary), var(--footer-color-secondary), #ffc1078c);
+}
+
+.footer-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: calc(var(--footer-spacing) * 2);
+    max-width: 1200px;
+    margin: 0 auto;
+    padding-bottom: calc(var(--footer-spacing) * 2);
+}
+
+.footer-section {
+    flex: 1;
+    min-width: 250px;
+}
+
+.footer-title {
+    font-size: 1.7rem;
+    font-weight: var(--footer-font-weight-bold);
+    color: var(--footer-color-text-light2);
+    margin-bottom: var(--footer-spacing);
+    padding-bottom: 10px;
+    border-bottom: 2px solid var(--footer-color-primary);
+    display: inline-block;
+}
+
+.footer-section.about p {
+    color: var(--footer-color-text-light);
+    line-height: 1.7;
+    margin-bottom: var(--footer-spacing);
+}
+
+/* ✅ تحسين مظهر الساعة بشكل أفضل */
+.footer-time {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    background: linear-gradient(145deg, #2e394b, #262f3f);
+    padding: 10px 20px;
+    border-radius: var(--footer-border-radius);
+    margin-bottom: var(--footer-spacing);
+    border: 1px solid var(--footer-color-surface);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+    transition: transform 0.3s ease;
+}
+
+.footer-time:hover {
+    transform: translateY(-2px);
+}
+
+.footer-time i {
+    color: var(--footer-color-secondary);
+    font-size: 1.2rem;
+}
+
+#clock {
+    font-weight: var(--footer-font-weight-bold);
+    color: var(--footer-color-text-light1);
+    letter-spacing: 2px;
+    font-size: 1.1rem;
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.2);
+}
+
+.footer-section.links ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.footer-section.links ul li {
+    margin-bottom: 12px;
+}
+
+.footer-section.links ul li a {
+    color: var(--footer-color-text-light);
+    text-decoration: none;
+    transition: color 0.3s ease, transform 0.3s ease;
+    display: inline-block;
+}
+
+.footer-section.links ul li a:hover {
+    color: var(--footer-color-primary);
+    transform: translateX(-5px);
+}
+
+.social-icons {
+    display: flex;
+    gap: 15px;
+    margin-top: var(--footer-spacing);
+}
+
+.social-icon {
+    color: var(--footer-color-dark);
+    background-color: var(--footer-color-text);
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    text-decoration: none;
+    transition: background-color 0.3s ease, transform 0.3s ease;
+}
+
+.social-icon:hover {
+    background-color: var(--footer-color-primary);
+    color: #fff;
+    transform: translateY(-3px) scale(1.1);
+}
+
+.footer-bottom {
+    border-top: 1px solid var(--footer-color-surface);
+    padding-top: var(--footer-spacing);
+    margin-top: var(--footer-spacing);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: var(--footer-color-text-light);
+    font-size: 0.9rem;
+    max-width: 1200px;
+    margin-left: auto;
+    margin-right: auto;
+    text-align: center;
+}
+
+/* ===== قسم الترويج الشخصي ===== */
+.footer-section.promo {
+    background: linear-gradient(135deg, var(--footer-color-primary8), var(--footer-color-secondary9));
+    color: var(--footer-color-text-light17);
+    padding: calc(var(--footer-spacing) * 3.2);
+    border-radius: var(--footer-border-radius);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    text-align: center;
+    transition: transform 5.3s ease, box-shadow 2.3s ease;
+}
+
+.footer-section.promo:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.3);
+}
+
+.footer-section.promo h3 {
+    font-size: 1.4rem;
+    margin-bottom: 10px;
+    color: #fff;
+}
+
+.footer-section.promo p {
+    font-size: 1.5rem;
+    margin-bottom: 15px;
+    line-height: 1.5;
+}
+
+.promo-contact {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background-color: #25D366; /* لون WhatsApp */
+    color: #fff;
+    font-weight: rgb(255, 174, 0);
+    text-decoration: none;
+    padding: 20px 30px;
+    border-radius: 50px;
+    transition: background-color 5.3s ease, transform 5.3s ease;
+}
+
+.promo-contact i {
+    font-size: 1.2rem;
+}
+
+.promo-contact:hover {
+    background-color: #0f9645;
+    transform: translateY(-2px);
+}
+
+@media (max-width: 768px) {
+    .footer-container {
+        flex-direction: column;
+    }
+}

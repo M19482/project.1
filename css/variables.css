@@ -1,0 +1,44 @@
+/* =================================================================
+   ملف المتغيرات (Variables) - نسخة محدثة بأسماء موحدة
+   ================================================================= */
+
+:root {
+  /* 🎨 الألوان (الأسماء الجديدة الموحدة) */
+  --color-primary: #2563eb;
+  --color-primary-light: #3b82f6;
+  --color-secondary: #dc2626;
+  --color-accent: #10b981;
+  --color-dark: #1e293b;      /* لون العناوين والروابط الافتراضي */
+  --color-light: #f8fafc;     /* لون خلفية الصفحة الافتراضي */
+  --color-text: #334155;      /* لون النصوص الافتراضي */
+  --color-text-light: #64748b;
+  --color-heading: #0f172a;  /* تم تغيير الاسم ليتوافق */
+  --color-backdrop: rgba(255, 255, 255, 0.9);
+  --color-shadow: rgba(0, 0, 0, 0.08);
+
+  /* ✨ الخطوط المرنة (لا تغيير هنا) */
+  --fs-sm: clamp(0.875rem, 1vw + 0.5rem, 1rem);
+  --fs-base: clamp(1rem, 1.5vw + 0.5rem, 1.125rem);
+  --fs-lg: clamp(1.125rem, 2vw + 0.5rem, 1.5rem);
+  --fs-xl: clamp(1.5rem, 3vw + 1rem, 2.25rem);
+  --fs-xxl: clamp(2rem, 5vw + 1rem, 3.5rem);
+  
+  /* ✨ المسافات المرنة (لا تغيير هنا) */
+  --spacing-xs: clamp(0.25rem, 0.5vw + 0.1rem, 0.5rem);
+  --spacing-sm: clamp(0.5rem, 1vw + 0.25rem, 1rem);
+  --spacing-md: clamp(1rem, 2vw + 0.5rem, 1.5rem);
+  --spacing-lg: clamp(1.5rem, 3vw + 1rem, 2.5rem);
+  --spacing-xl: clamp(2.5rem, 5vw + 1rem, 4rem);
+
+  /* 📐 خصائص الشكل والتحولات (لا تغيير هنا) */
+  --border-radius: 14px;
+  --font-family-base: 'Tajawal', system-ui, -apple-system, sans-serif;
+  --transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-base: all 0.3s ease;
+}
+
+/* 📱 متغيرات نقاط التجاوب (لا تغيير هنا) */
+:root {
+  --breakpoint-md: 768px;
+  --breakpoint-sm: 480px;
+}

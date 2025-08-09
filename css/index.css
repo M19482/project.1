@@ -1,0 +1,425 @@
+/*
+    ======================================
+    المتغيرات الأساسية (Custom Properties)
+    ======================================
+*/
+
+:root {
+    /* الألوان */
+    --color-primary: #003366;           /* لون أساسي داكن */
+    --color-secondary: #ffd000;         /* لون ثانوي بارز */
+    --color-dark: #2c3e50;              /* النصوص الداكنة */
+    --color-light: #f4f7f9;             /* الخلفية العامة الفاتحة */
+    --color-surface: #ffffff;           /* سطح العناصر (البطاقات) */
+    --color-text: #333333;              /* النصوص الأساسية */
+    --color-text-light: #7f8c8d;
+    --footer-color-text-light12:#b1a32c85;        /* النصوص الثانوية */
+
+    /* الطباعة (Typography) */
+    --font-family-primary: 'Cairo', sans-serif; /* الخط الرئيسي */
+    --font-size-base: 16px;                     /* حجم الخط الأساسي */
+    --font-weight-normal: 400;                  /* وزن الخط الطبيعي */
+    --font-weight-bold: 700;                    /* وزن الخط العريض */
+
+    /* الظلال والحدود */
+    --color-shadow: 0 4px 30px rgba(0, 0, 0, 0.08); /* ظل خفيف */
+    --shadow-main: 0 10px 25px rgba(0, 0, 0, 0.1);   /* ظل ناعم للبطاقات */
+    --border-radius-main: 8px;                      /* حواف دائرية */
+}
+
+/*
+    ======================================
+    إعدادات عامة للصفحة (Base Styles)
+    ======================================
+*/
+
+/* تنسيقات أساسية للجسم والخطوط */
+body {
+    margin: 0;
+    font-family: var(--font-family-primary);
+    font-size: var(--font-size-base);
+    background-color: var(--color-light);
+    color: var(--color-text);
+    line-height: 1.6;
+    direction: rtl; /* اتجاه الكتابة من اليمين لليسار */
+}
+
+/* تنسيق الروابط العامة */
+a {
+    color: var(--color-primary);
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+a:hover {
+    color: var(--color-secondary);
+}
+
+/* تنسيق الحاويات الرئيسية */
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 15px; /* مسافة داخلية على الجوانب */
+}
+
+/* تنسيق العناوين (H1, H2) */
+h1, h2, h3 {
+    color: var(--color-dark);
+    font-weight: var(--font-weight-bold);
+    margin-bottom: 1rem;
+}
+h2 {
+    font-size: 2.5rem;
+    text-align: center;
+}
+
+/*
+    ======================================
+    الأزرار (Buttons)
+    ======================================
+*/
+.btn-primary {
+    display: inline-block;
+    background-color: var(--footer-color-text-light);
+    color: var(--color-surface);
+    padding: 12px 24px;
+    border-radius: var(--border-radius-main);
+    text-decoration: none;
+    font-weight: var(--font-weight-bold);
+    transition: all 0.3s ease;
+}
+.btn-primary:hover {
+    background-color: #e68900; /* لون أغمق عند التمرير */
+    transform: translateY(-2px); /* تأثير ارتفاع بسيط */
+}
+
+.btn-secondary {
+    display: inline-block;
+    background-color:var(--color-secondary);
+    color: var(--color-surface);
+    padding: 10px 20px;
+    border-radius: var(--border-radius-main);
+    text-decoration: none;
+    font-weight: var(--font-weight-bold);
+    transition: all 0.3s ease;
+    margin-top: 20px;
+}
+.btn-secondary:hover {
+    background-color: #002244;
+    transform: translateY(-2px);
+}
+
+/*
+    ======================================
+    القسم الأول: شريط العرض (Hero Section)
+    ======================================
+*/
+.hero {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    padding: 80px 0;
+    background-color: var(--color-surface);
+}
+
+.hero-content {
+    max-width: 500px;
+    padding-left: 30px;
+}
+.hero-content h1 {
+    color: var(--color-primary);
+    font-size: 3rem;
+    animation: fadeInDown 1s ease-in-out;
+}
+.hero-content p {
+    font-size: 1.2rem;
+    margin: 20px 0;
+    color: var(--color-text-light);
+    animation: fadeInUp 1.2s ease-in-out;
+}
+.hero-content .btn-primary {
+    animation: fadeInUp 1.4s ease-in-out;
+}
+
+.hero-slider {
+    display: flex;
+    gap: 15px;
+    position: relative;
+    padding-right: 30px;
+}
+.hero-slider img {
+    width: 250px;
+    height: 350px;
+    object-fit: cover;
+    border-radius: var(--border-radius-main);
+    box-shadow: var(--shadow-main);
+    transition: transform 0.3s ease;
+    animation: fadeIn 1.5s ease-in-out;
+}
+.hero-slider img:nth-child(2) {
+    /* للصورة الوسطى */
+    width: 300px;
+    height: 400px;
+    transform: scale(1.1);
+    z-index: 2;
+}
+.hero-slider img:hover {
+    transform: scale(1.15) translateY(-5px);
+    z-index: 3;
+}
+/*
+    ======================================
+    القسم الثاني: من نحن (About Section)
+    ======================================
+*/
+.about {
+    text-align: center;
+    padding: 80px 0;
+}
+.about h2 {
+    color: var(--color-dark);
+}
+.about-stats {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    margin-top: 40px;
+}
+.about-stats div {
+    background: var(--color-surface);
+    padding: 30px;
+    border-radius: var(--border-radius-main);
+    box-shadow: var(--color-shadow);
+    transition: transform 0.3s ease;
+}
+.about-stats div:hover {
+    transform: translateY(-5px);
+}
+.about-stats h3 {
+    color: var(--color-secondary);
+    font-size: 2.5rem;
+    margin: 0;
+}
+.about-stats p {
+    color: var(--color-text-light);
+    margin-top: 10px;
+}
+
+/*
+    ======================================
+    القسم الثالث: خدماتنا (Services Section)
+    ======================================
+*/
+.services {
+    padding: 80px 0;
+    background-color: var(--color-light);
+    text-align: center;
+}
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+    margin-top: 40px;
+}
+.service-card {
+    background: var(--color-surface);
+    padding: 30px;
+    border-radius: var(--border-radius-main);
+    box-shadow: var(--shadow-main);
+    text-align: center;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.service-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+}
+.service-card i {
+    font-size: 3rem;
+    color: var(--footer-color-text);
+    margin-bottom: 20px;
+}
+.service-card h3 {
+    color: var(--footer-color-text-light);
+}
+
+/*
+    ======================================
+    القسم الرابع: المشاريع (Projects Section)
+    ======================================
+*/
+.projects {
+    padding: 80px 0;
+    text-align: center;
+}
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    margin-top: 40px;
+}
+.project-card {
+    background: var(--color-surface);
+    border-radius: var(--border-radius-main);
+    overflow: hidden;
+    box-shadow: var(--color-shadow);
+    transition: transform 0.3s ease;
+}
+.project-card:hover {
+    transform: scale(1.05);
+}
+.project-card img {
+    width: 100%;
+    height: 250px; /* توحيد ارتفاع الصور */
+    object-fit: cover; /* لضمان عدم تشوه الصور */
+    transition: transform 0.5s ease;
+}
+.project-card:hover img {
+    transform: scale(1.1); /* تأثير تكبير الصورة عند التمرير */
+}
+.project-card p {
+    padding: 15px;
+    margin: 0;
+    color: var(--color-text-light);
+    font-weight: var(--font-weight-bold);
+}
+
+/*
+    ======================================
+    القسم الخامس: آراء العملاء (Testimonials Section)
+    ======================================
+*/
+.testimonials {
+    padding: 80px 0;
+    background-color: var(--color-light);
+    text-align: center;
+}
+.testimonials-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 30px;
+    margin-top: 40px;
+}
+.testimonial-card {
+    background: var(--color-surface);
+    padding: 30px;
+    border-radius: var(--border-radius-main);
+    max-width: 350px;
+    box-shadow: var(--shadow-main);
+}
+.testimonial-card p {
+    font-style: italic;
+    color: var(--color-text-light);
+    margin-bottom: 15px;
+}
+.testimonial-card h4 {
+    color: var(--color-primary);
+    margin: 0;
+}
+
+/*
+    ======================================
+    القسم السادس: الدعوة لاتخاذ إجراء (CTA)
+    ======================================
+*/
+.cta {
+    text-align: center;
+    padding: 60px 0;
+    background-color: var(--footer-color-text-light12);
+    color: var(--color-surface);
+}
+.cta h2 {
+    font-size: 2.5rem;
+    margin-bottom: 25px;
+    color: var(--footer-color-text-light);
+}
+
+/*
+    ======================================
+    التصميم المتجاوب (Responsive Design)
+    ======================================
+*/
+@media (max-width: 992px) {
+    /* تعديلات على الأجهزة اللوحية */
+    .hero {
+        flex-direction: column-reverse;
+        text-align: center;
+        padding-top: 40px;
+    }
+    .hero-content {
+        padding-left: 0;
+        margin-top: 40px;
+    }
+    .hero-slider {
+        justify-content: center;
+        padding-right: 0;
+    }
+    .hero-slider img:nth-child(2) {
+        width: 250px;
+        height: 350px;
+    }
+}
+
+@media (max-width: 768px) {
+    /* تعديلات على الأجهزة الجوالة */
+    h1 { font-size: 2.5rem; }
+    h2 { font-size: 2rem; }
+
+    .hero-slider {
+        flex-direction: column;
+        align-items: center;
+    }
+    .hero-slider img {
+        width: 80%;
+        height: auto;
+    }
+    .hero-slider img:nth-child(2) {
+        width: 90%;
+        height: auto;
+        transform: scale(1);
+    }
+    .about-stats {
+        flex-direction: column;
+        gap: 20px;
+    }
+    .testimonials-grid {
+        flex-direction: column;
+        align-items: center;
+    }
+}
+
+/*
+    ======================================
+    التأثيرات الحركية (Animations)
+    ======================================
+*/
+/* تأثير الدخول من الأعلى */
+@keyframes fadeInDown {
+    0% { opacity: 0; transform: translateY(-20px); }
+    100% { opacity: 1; transform: translateY(0); }
+}
+
+/* تأثير الدخول من الأسفل */
+@keyframes fadeInUp {
+    0% { opacity: 0; transform: translateY(20px); }
+    100% { opacity: 1; transform: translateY(0); }
+}
+
+/* تأثير الظهور التدريجي */
+@keyframes fadeIn {
+    0% { opacity: 0; }
+    100% { opacity: 1; }
+}
+
+/* فئة لتطبيق الحركة على العناصر عند التمرير */
+.animate-on-scroll {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+}
+
+.animate-on-scroll.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}

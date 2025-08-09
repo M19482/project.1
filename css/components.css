@@ -1,0 +1,60 @@
+
+/* =================================================================
+    ملف المكونات (Components) - نسخة محدثة
+   ================================================================= */
+
+/* 📦 الحاوية */
+.container {
+  width: 100%;
+  max-width: 1200px;
+  margin-inline: auto;
+  padding-inline: var(--spacing-md);
+}
+
+/* 🔗 الروابط */
+a {
+  color: var(--color-primary); /* ✨ تم توحيد الاسم */
+  text-decoration: none;
+  transition: var(--transition);
+}
+a:hover {
+  color: var(--color-primary-light); /* ✨ تم توحيد الاسم */
+}
+
+/* 🔳 الأزرار */
+button {
+  font-family: inherit;
+  font-size: inherit;
+  padding-block: var(--spacing-sm);
+  padding-inline: var(--spacing-md);
+  border-radius: var(--border-radius);
+  border: none;
+  background-color: var(--color-primary); /* ✨ تم توحيد الاسم */
+  color: white; /* غالبًا ما يبقى هذا اللون ثابتًا للأزرار الرئيسية */
+  cursor: pointer;
+  transition: var(--transition);
+}
+button:hover {
+  background-color: var(--color-primary-light); /* ✨ تم توحيد الاسم */
+}
+
+/* ♿ تحسين إمكانية الوصول للروابط والأزرار */
+a:focus-visible,
+button:focus-visible {
+  outline: 3px solid var(--color-primary); /* ✨ تم توحيد الاسم */
+  outline-offset: 3px;
+}
+
+/* 🖼 الصور */
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* ✏ العناوين */
+h1, h2, h3, h4, h5, h6 {
+  color: var(--color-heading); /* ✨ تم توحيد الاسم */
+  margin-block-end: var(--spacing-sm);
+  line-height: 1.2;
+}

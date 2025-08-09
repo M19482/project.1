@@ -1,0 +1,18 @@
+
+/* =================================================================
+    الملف الأساسي (Base) - نسخة محدثة
+   ================================================================= */
+html {
+  scroll-behavior: smooth;
+  direction: rtl; /* لدعم العربية */
+}
+
+body {
+  font-family: var(--font-family-base);
+  font-size: var(--fs-base); 
+  color: var(--color-text); /* ✨ تم توحيد الاسم */
+  background-color: var(--color-light); /* ✨ تم توحيد الاسم */
+  line-height: 1.6;
+  min-height: 100vh;
+  transition: background-color 0.3s, color 0.3s; /* لجعل التغيير ناعمًا */
+}
